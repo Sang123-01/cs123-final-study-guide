@@ -169,8 +169,48 @@ public class StudyGuide {
    *         has a higher range (there will not be a tie)
    */
   public static String higherRange(ListNode head, TreeNode root) {
-    return null;
+       ListNode current = head;
+    int listMax = head.data;
+    int listMin = head.data;
+
+    while (current != null) {
+        if (current.data > listMax) {
+            listMax = current.data;
+        }
+
+        if (current.data < listMin) {
+            listMin = current.data;
+        }
+
+        current = current.next;
+    }
+
+    long listRange = (long) listMax - listMin;
+    long treeRange = (long) treeMax(root) - treeMin(root);
+
+    if (listRange > treeRange) {
+        return "list";
+    } else {
+        return "tree";
+    }
   }
+  public static int treeMax(TreeNode root) {
+    if (root == null) {
+        return Integer.MIN_VALUE;
+    }
+
+    return Math.max(root.data,
+           Math.max(treeMax(root.left), treeMax(root.right)));
+}
+
+public static int treeMin(TreeNode root) {
+    if (root == null) {
+        return Integer.MAX_VALUE;
+    }
+
+    return Math.min(root.data,
+           Math.min(treeMin(root.left), treeMin(root.right)));
+}
 
   /**
    * Returns which has a higher average value: the given linked list or
