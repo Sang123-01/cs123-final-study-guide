@@ -231,6 +231,40 @@ public static int treeMin(TreeNode root) {
    *         has a higher average (there will not be a tie)
    */
   public static String higherAverage(ListNode head, TreeNode root) {
-    return null;
+       ListNode current = head;
+    double sum = 0;
+    int count = 0;
+
+    while (current != null) {
+        sum += current.data;
+        count++;
+        current = current.next;
+    }
+
+    double listAverage = sum / count;
+    double treeAverage = treeSum(root) / treeCount(root);
+
+    if (listAverage > treeAverage) {
+        return "list";
+    } else {
+        return "tree";
+    }
   }
+public static double treeSum(TreeNode root) {
+    if (root == null) {
+        return 0;
+    }
+
+    return root.data + treeSum(root.left)
+                     + treeSum(root.right);
 }
+
+public static int treeCount(TreeNode root) {
+    if (root == null) {
+        return 0;
+    }
+
+    return 1 + treeCount(root.left)
+             + treeCount(root.right);
+}
+  }
